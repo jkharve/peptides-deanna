@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deanna — Peptide Protocol</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: #f5f0e8;
+    --bone-dark: #ede6d6;
+    --ink: #1a1714;
+    --ink-soft: #3a3530;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a0;
+    --gold-faint: #f5edda;
+    --muted: #8a7f72;
+    --rule: #d4c9b0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bone);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── Noise texture overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 40px 120px;
+  }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    margin-bottom: 72px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(42px, 7vw, 68px);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .header-rule {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 28px auto 24px;
+    max-width: 260px;
+  }
+
+  .header-rule span {
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .header-rule i {
+    font-style: normal;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+  }
+
+  .subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Section cards ── */
+  .protocol-section {
+    margin-bottom: 56px;
+    animation: fadeUp 0.9s ease both;
+  }
+
+  .protocol-section:nth-child(2) { animation-delay: 0.1s; }
+  .protocol-section:nth-child(3) { animation-delay: 0.2s; }
+  .protocol-section:nth-child(4) { animation-delay: 0.3s; }
+  .protocol-section:nth-child(5) { animation-delay: 0.4s; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(26px, 4vw, 34px);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .section-title em {
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  hr.section-rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin-bottom: 28px;
+  }
+
+  /* ── Dosage card ── */
+  .dosage-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dosage-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    opacity: 0.7;
+  }
+
+  .dosage-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .dosage-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .dosage-sub {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Info grid ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .info-cell {
+    background: var(--gold-faint);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 18px 20px;
+  }
+
+  .info-cell-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .info-cell-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.4;
+  }
+
+  /* ── Body text ── */
+  .body-text {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .body-text strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ── How it works list ── */
+  .benefit-list {
+    list-style: none;
+    margin-bottom: 20px;
+  }
+
+  .benefit-list li {
+    font-size: 14px;
+    color: var(--ink-soft);
+    padding: 9px 0 9px 22px;
+    border-bottom: 1px solid var(--bone-dark);
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .benefit-list li:last-child { border-bottom: none; }
+
+  .benefit-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* ── Note callout ── */
+  .note {
+    background: linear-gradient(135deg, var(--gold-faint), var(--bone));
+    border: 1px solid var(--gold-light);
+    border-radius: 2px;
+    padding: 20px 24px;
+    margin-top: 20px;
+  }
+
+  .note-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .note p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  /* ── Or divider ── */
+  .or-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 28px 0;
+  }
+
+  .or-divider span {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .or-divider em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── Pricing table ── */
+  .pricing-block {
+    background: var(--ink);
+    border-radius: 2px;
+    padding: 36px 40px;
+    margin-top: 56px;
+    animation: fadeUp 0.9s ease 0.5s both;
+  }
+
+  .pricing-block .eyebrow {
+    text-align: center;
+    margin-bottom: 28px;
+    display: block;
+  }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .price-row:last-child { border-bottom: none; }
+
+  .price-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--bone);
+    font-weight: 300;
+  }
+
+  .price-name small {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+
+  .price-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    animation: fadeUp 0.9s ease 0.6s both;
+  }
+
+  footer p {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    line-height: 1.8;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 540px) {
+    .container { padding: 60px 24px 80px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .pricing-block { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <p class="eyebrow">Personalized Peptide Protocol</p>
+    <h1>Deanna</h1>
+    <div class="header-rule">
+      <span></span><i>✦</i><span></span>
+    </div>
+    <p class="subtitle">Weight loss &amp; skin rejuvenation — curated compounds</p>
+  </header>
+
+  <!-- ── Tirzepatide ── -->
+  <section class="protocol-section">
+    <div class="section-header">
+      <span class="section-num">01.</span>
+      <h2 class="section-title">Tirzepatide <em>20mg</em></h2>
+    </div>
+    <hr class="section-rule">
+
+    <div class="dosage-card">
+      <p class="dosage-label">Starting Dose — Weeks 1–4</p>
+      <p class="dosage-value">2.5 mg</p>
+      <p class="dosage-sub">25 units &nbsp;·&nbsp; Once weekly</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-cell">
+        <p class="info-cell-label">Frequency</p>
+        <p class="info-cell-value">1× per week<br><span style="font-size:13px;color:var(--muted)">Time of day flexible</span></p>
+      </div>
+      <div class="info-cell">
+        <p class="info-cell-label">Titration Window</p>
+        <p class="info-cell-value">After Week 4<br><span style="font-size:13px;color:var(--muted)">Move to 4–5 mg if ready</span></p>
+      </div>
+    </div>
+
+    <p class="body-text">Tirzepatide is a once-weekly injectable that helps with weight loss by mimicking natural hormones that control hunger, blood sugar, and satiety. It targets two hormones rather than one, making it more effective for many people — and typically with fewer GI side effects than semaglutide.</p>
+
+    <ul class="benefit-list">
+      <li>Reduces appetite and quiets "food noise"</li>
+      <li>Helps you feel full faster and for longer</li>
+      <li>Slows gastric emptying for sustained satiety</li>
+      <li>Improves insulin sensitivity and blood sugar control</li>
+      <li>Many people see 15–20%+ total body weight loss over time</li>
+    </ul>
+
+    <div class="note">
+      <p class="note-label">A note on titration</p>
+      <p>There is no need to rush the dose increase. Tirzepatide builds up in your system over those first weeks — staying at 2.5 mg through Week 4 lets you feel the full effect before deciding whether to move up. The highest recommended dose is 7.5 mg, and most people never need to reach it.</p>
+    </div>
+  </section>
+
+  <!-- ── GHK-Cu ── -->
+  <section class="protocol-section">
+    <div class="section-header">
+      <span class="section-num">02.</span>
+      <h2 class="section-title">GHK-Cu <em>100mg</em></h2>
+    </div>
+    <hr class="section-rule">
+
+    <div class="dosage-card">
+      <p class="dosage-label">Daily Dose</p>
+      <p class="dosage-value">10 units</p>
+      <p class="dosage-sub">Daily — 5 on / 2 off &nbsp;·&nbsp; Sun–Thu, rest Fri–Sat</p>
+    </div>
+
+    <p class="body-text">GHK-Cu is a naturally occurring copper-binding peptide — sometimes called the <strong>"beauty peptide"</strong> — known for supporting tissue repair, collagen production, and systemic skin rejuvenation. Injectable delivery allows it to work throughout the body rather than just on the skin's surface.</p>
+
+    <ul class="benefit-list">
+      <li>Signals the body to repair and regenerate tissue</li>
+      <li>Supports collagen and elastin production</li>
+      <li>Anti-inflammatory and antioxidant effects</li>
+      <li>May support hair thickness and growth</li>
+      <li>Faster healing of skin, joints, and soft tissue</li>
+    </ul>
+
+    <div class="note">
+      <p class="note-label">Timeline</p>
+      <p>Most people notice a subtle hydration and glow around the 2-week mark. The deeper changes — texture, firmness, true rejuvenation — emerge over 3 to 6 months of consistent use. Patience is rewarded here.</p>
+    </div>
+  </section>
+
+  <!-- ── GLOW Blend ── -->
+  <section class="protocol-section">
+
+    <div class="or-divider"><span></span><em>or, alternatively</em><span></span></div>
+
+    <div class="section-header">
+      <span class="section-num">02b.</span>
+      <h2 class="section-title">GLOW Blend <em>70mg</em></h2>
+    </div>
+    <hr class="section-rule">
+
+    <div class="dosage-card">
+      <p class="dosage-label">Daily Dose</p>
+      <p class="dosage-value">10 units</p>
+      <p class="dosage-sub">Daily — 5 on / 2 off &nbsp;·&nbsp; Sun–Thu, rest Fri–Sat</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-cell">
+        <p class="info-cell-label">Blend Contents</p>
+        <p class="info-cell-value">BPC-157 · 10mg<br>TB-500 · 10mg<br>GHK-Cu · 50mg</p>
+      </div>
+      <div class="info-cell">
+        <p class="info-cell-label">Best For</p>
+        <p class="info-cell-value">Skin + recovery<br>Deeper repair<br>Anti-aging support</p>
+      </div>
+    </div>
+
+    <p class="body-text">The GLOW Blend works on multiple systems at once — stimulating collagen, reducing inflammation, supporting circulation, and driving cellular repair from within. Because it works systemically rather than topically, results go deeper than skincare alone.</p>
+
+    <ul class="benefit-list">
+      <li>Brighter, clearer skin with a visible "glow" effect</li>
+      <li>Improved skin texture and elasticity</li>
+      <li>Faster workout and injury recovery</li>
+      <li>Reduced inflammation and redness</li>
+      <li>Hair, skin, and nail support</li>
+    </ul>
+
+    <div class="note">
+      <p class="note-label">Recommended approach</p>
+      <p>The GLOW Blend is exceptional, but it is a higher investment. A practical strategy is to cycle it — use the blend for a period, then rotate to GHK-Cu alone between cycles to extend your supply and manage cost. Some clients choose to stay on it continuously; that is entirely a matter of personal preference and budget.</p>
+    </div>
+  </section>
+
+  <!-- ── Skin Support Note ── -->
+  <div class="note" style="margin-bottom: 56px;">
+    <p class="note-label">Why skin support matters with weight loss</p>
+    <p>Pairing a skin-supportive peptide with Tirzepatide is something I always recommend. As you lose weight, your skin needs that internal scaffolding — collagen, elastin, regeneration — to keep up. GHK-Cu or the GLOW Blend helps ensure the process works with your skin, not against it.</p>
+  </div>
+
+  <!-- ── Pricing ── -->
+  <div class="pricing-block">
+    <span class="eyebrow" style="color:var(--gold);">Investment</span>
+    <div class="price-row">
+      <div class="price-name">
+        Tirzepatide
+        <small>20mg vial</small>
+      </div>
+      <div class="price-amount">$99</div>
+    </div>
+    <div class="price-row">
+      <div class="price-name">
+        GHK-Cu
+        <small>100mg vial</small>
+      </div>
+      <div class="price-amount">$50</div>
+    </div>
+    <div class="price-row">
+      <div class="price-name">
+        GLOW Blend
+        <small>70mg vial — BPC157 / TB500 / GHK-Cu</small>
+      </div>
+      <div class="price-amount">$125</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>This protocol has been prepared personally for Deanna.<br>
+    For questions, reach out directly through your usual channel.</p>
+  </footer>
+
+</div>
+</body>
+</html>
